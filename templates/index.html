@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🩺 Disease Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function filterSymptoms() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let labels = document.querySelectorAll(".symptoms-table label");
+            labels.forEach(label => {
+                if (label.innerText.toLowerCase().includes(input)) {
+                    label.parentElement.style.display = "";
+                } else {
+                    label.parentElement.style.display = "none";
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>🩺 Disease Prediction System</h2>
+
+         {% if result %}
+        <div class="result-box">
+            Predicted Disease: <span>{{ result }}</span>
+        </div>
+        {% endif %}
+
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterSymptoms()" placeholder="🔍 Search symptoms...">
+        </div>
+
+        <form action="/predict" method="POST">
+            <table class="symptoms-table">
+                {% for row in symptoms|batch(4) %}
+                <tr>
+                    {% for symptom in row %}
+                    <td>
+                        <label>
+                            <input type="checkbox" name="symptoms" value="{{ symptom }}">
+                            {{ symptom.replace("_"," ") }}
+                        </label>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+            <button type="submit" class="submit-btn">Predict</button>
+        </form>
+
+        <!-- {% if result %}
+        <div class="result-box">
+            Predicted Disease: <span>{{ result }}</span>
+        </div>
+        {% endif %} -->
+    </div>
+</body>
+</html>
